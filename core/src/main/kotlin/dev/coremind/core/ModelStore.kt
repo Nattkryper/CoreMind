@@ -45,6 +45,7 @@ class ModelStore(private val directory: File, private val free: () -> Long = { d
                 if (total <= header.size) throw InvalidModel()
                 output.fd.sync()
             }
+            inspectModel(temp) { progress(total) }
             val suffix = "-" + hash.digest().take(12).joinToString("") { "%02x".format(it) } + ".gguf"
             list().firstOrNull { it.name.endsWith(suffix) }?.let { return it }
             val label = name.take(128).removeSuffix(".gguf").replace(Regex("[^a-zA-Z0-9._-]"), "_")

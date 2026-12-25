@@ -10,8 +10,25 @@ import org.junit.rules.TemporaryFolder
 
 class ModelStoreTest {
     @get:Rule val dir = TemporaryFolder()
-    private val bytes = ByteBuffer.allocate(128).order(ByteOrder.LITTLE_ENDIAN)
-        .putInt(0x46554747).putInt(3).putLong(1).putLong(5).array()
+    private val bytes = ByteBuffer.allocate(160).order(ByteOrder.LITTLE_ENDIAN)
+        .putInt(0x46554747).putInt(3).putLong(1).putLong(1)
+        .putLong(20).put("general.architecture".encodeToByteArray()).putInt(8)
+        .putLong(5).put("llama".encodeToByteArray())
+        .putLong(1).put(65.toByte()).putInt(1).putLong(1).putInt(0).putLong(0).array()
+
+    @Test fun readsMetadata() {
+        val f = dir.newFile().apply { writeBytes(bytes) }
+        assertEquals(ModelInfo("llama", 1), inspectModel(f))
+    }
+
+    @Test fun rejectsBadMetadataAndMissingTensorData() {
+        val f = dir.newFile()
+        for (bad in listOf(bytes.copyOf(128), bytes.clone().apply { this[24] = -1 },
+            bytes.clone().apply { this[52] = 99 }, bytes.clone().apply { this[78] = 0 })) {
+            f.writeBytes(bad)
+            assertThrows(InvalidModel::class.java) { inspectModel(f) }
+        }
+    }
 
     @Test fun rejectsTruncatedOrUnsupportedHeaders() {
         for (bad in listOf(bytes.take(24).toByteArray(), byteArrayOf(), ByteArray(64),

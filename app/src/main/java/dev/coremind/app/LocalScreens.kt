@@ -18,6 +18,10 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import java.io.File
+import dev.coremind.core.inspectModel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.ensureActive
 import dev.coremind.engine.GenerationSettings
 
 @Composable
@@ -110,6 +114,13 @@ internal fun Models(session: LocalSession, chat: () -> Unit) {
     if (session.models.isEmpty()) Detail(R.string.empty)
     session.models.forEach { model ->
         Panel {
+            val architecture by produceState<String?>(null, model) {
+                value = withContext(Dispatchers.IO) {
+                    try { inspectModel(model) { ensureActive() }.architecture }
+                    catch (_: java.io.IOException) { null }
+                }
+            }
+            architecture?.let { Text(it, style = MaterialTheme.typography.labelLarge) }
             Text(model.name, style = MaterialTheme.typography.titleMedium)
             Text(Formatter.formatShortFileSize(context, model.length()))
             Row(verticalAlignment = Alignment.CenterVertically) {
