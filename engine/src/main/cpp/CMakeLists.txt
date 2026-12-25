@@ -12,6 +12,12 @@ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 set(GGML_CPU_ARM_ARCH armv8-a CACHE STRING "" FORCE)
 set(CMAKE_OBJECT_PATH_MAX 240)
 
+# Keep JNI debuggable while avoiding unoptimized tensor kernels in phone tests.
+if(CMAKE_BUILD_TYPE STREQUAL "Debug")
+    set(CMAKE_C_FLAGS_DEBUG "${CMAKE_C_FLAGS_DEBUG} -O2")
+    set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} -O2")
+endif()
+
 # Upstream v1.2.0. An offline source checkout can be supplied via LLAMA_SOURCE.
 if(LLAMA_SOURCE)
     add_subdirectory("${LLAMA_SOURCE}" ll EXCLUDE_FROM_ALL)

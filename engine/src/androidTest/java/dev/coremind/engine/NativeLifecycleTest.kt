@@ -39,11 +39,11 @@ class NativeLifecycleTest {
         val file = File(context.filesDir, "fixture.gguf")
         assumeTrue("Supply a small, licensed GGUF in files/fixture.gguf", file.isFile)
         val flow = engine.generate(file, "Count from one to ten.", GenerationSettings(
-            threads = 1, maxTokens = 16, seed = 42
+            threads = 4, maxTokens = 16, seed = 42
         ))
         val first = flow.first()
         val text = flow.toList()
-        assertTrue(text.isNotEmpty())
+        assertTrue(text.size > 1 && text.joinToString("").isNotBlank())
         assertEquals(first, text.first())
         assertEquals(text, flow.toList())
     }
