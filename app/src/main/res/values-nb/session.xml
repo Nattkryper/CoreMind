@@ -1,0 +1,13 @@
+<resources>
+    <string name="session_copy">Kopierer modell…</string>
+    <string name="session_ready">Modell valgt. Åpne Chat for å laste den inn.</string>
+    <string name="session_bad">Ugyldig GGUF. Velg en komplett modell i én fil.</string>
+    <string name="session_space">Frigjør lagringsplass og prøv igjen.</string>
+    <string name="session_io">Får ikke tilgang til filen. Sjekk lagringsplassen og prøv igjen.</string>
+    <string name="session_ram">Lite minne. Lukk apper eller velg en mindre modell.</string>
+    <string name="session_context">Forkort meldingen eller instruksjonene.</string>
+    <string name="session_failed">Generering mislyktes. Prøv en annen modell.</string>
+    <string name="session_stop">Stoppet</string>
+    <string name="session_load">Laster på CPU…</string>
+    <string name="session_empty">Ingen tekst. Prøv en annen melding.</string>
+</resources>

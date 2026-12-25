@@ -9,23 +9,23 @@ Each primary task may contain additional subtasks. Preserve stable task identifi
 
 ### Phase 1 — Project foundation — v0.0
 
-- P01-T01 Establish project identity, package name and branding. | Needs - | Acceptance test Name isolated in resources and package resolves | IN PROGRESS | Pending | —
-- P01-T02 Initialize repository, license review and persistent project documentation. | Needs P01-T01 | Acceptance test All required files present and 60 unique mapped IDs | IN PROGRESS | Pending | —
-- P01-T03 Configure Android project, Kotlin, Compose, Gradle, NDK and CMake. | Needs P01-T02 | Acceptance test Clean ARM64 debug APK builds with pinned tools | IN PROGRESS | Pending | —
-- P01-T04 Establish modular architecture and dependency boundaries. | Needs P01-T03 | Acceptance test App depends on engine and core without reverse imports | IN PROGRESS | Pending | —
-- P01-T05 Configure automated builds, tests and APK artifacts. | Needs P01-T03 | Acceptance test Green GitHub run publishes installable artifact | IN PROGRESS | Pending | —
-- P01-T06 Implement application shell, navigation, themes and basic settings. | Needs P01-T04 | Acceptance test Rotate through five tabs and restart with theme retained | IN PROGRESS | Pending | —
+- P01-T01 Establish project identity, package name and branding. | Needs - | Acceptance test Name isolated in resources and package resolves | IMPLEMENTED — UNVERIFIED | First debug APK built, verification pending | —
+- P01-T02 Initialize repository, license review and persistent project documentation. | Needs P01-T01 | Acceptance test All required files present and 60 unique mapped IDs | IMPLEMENTED — UNVERIFIED | First debug APK built, verification pending | —
+- P01-T03 Configure Android project, Kotlin, Compose, Gradle, NDK and CMake. | Needs P01-T02 | Acceptance test Clean ARM64 debug APK builds with pinned tools | IMPLEMENTED — UNVERIFIED | First debug APK built, verification pending | —
+- P01-T04 Establish modular architecture and dependency boundaries. | Needs P01-T03 | Acceptance test App depends on engine and core without reverse imports | IMPLEMENTED — UNVERIFIED | First debug APK built, verification pending | —
+- P01-T05 Configure automated builds, tests and APK artifacts. | Needs P01-T03 | Acceptance test Green GitHub run publishes installable artifact | IMPLEMENTED — UNVERIFIED | First debug APK built, verification pending | —
+- P01-T06 Implement application shell, navigation, themes and basic settings. | Needs P01-T04 | Acceptance test Rotate through five tabs and restart with theme retained | IMPLEMENTED — UNVERIFIED | First debug APK built, verification pending | —
 
 Milestone: Installable Android APK with working navigation and automated builds.
 
 ### Phase 2 — Local inference engine — v0.1
 
-- P02-T01 Integrate and compile llama.cpp for ARM64 Android. | Needs P01-T03 | Acceptance test Load ARM64 library on device | IN PROGRESS | Pending | —
-- P02-T02 Implement safe JNI communication and native lifecycle management. | Needs P02-T01 | Acceptance test Repeated close and cancellation cannot race frees | IN PROGRESS | Pending | —
-- P02-T03 Implement GGUF inspection, model loading and unloading. | Needs P02-T02 | Acceptance test Valid GGUF loads and invalid header rejected | IN PROGRESS | Pending | —
-- P02-T04 Implement real streaming text generation. | Needs P02-T03 | Acceptance test Airplane mode emits incremental real text | IN PROGRESS | Pending | —
-- P02-T05 Implement inference settings and sampling controls. | Needs P02-T04 | Acceptance test Fixed seed repeatability and sampler bounds | IN PROGRESS | Pending | —
-- P02-T06 Implement cancellation, memory protection, error handling and reliability tests. | Needs P02-T04 | Acceptance test Stop under load and recover from low memory | IN PROGRESS | Pending | —
+- P02-T01 Integrate and compile llama.cpp for ARM64 Android. | Needs P01-T03 | Acceptance test Load ARM64 library on device | IMPLEMENTED — UNVERIFIED | First debug APK built, verification pending | —
+- P02-T02 Implement safe JNI communication and native lifecycle management. | Needs P02-T01 | Acceptance test Repeated close and cancellation cannot race frees | IMPLEMENTED — UNVERIFIED | First debug APK built, verification pending | —
+- P02-T03 Implement GGUF inspection, model loading and unloading. | Needs P02-T02 | Acceptance test Valid GGUF loads and invalid header rejected | IMPLEMENTED — UNVERIFIED | First debug APK built, verification pending | —
+- P02-T04 Implement real streaming text generation. | Needs P02-T03 | Acceptance test Airplane mode emits incremental real text | IMPLEMENTED — UNVERIFIED | First debug APK built, verification pending | —
+- P02-T05 Implement inference settings and sampling controls. | Needs P02-T04 | Acceptance test Fixed seed repeatability and sampler bounds | IMPLEMENTED — UNVERIFIED | First debug APK built, verification pending | —
+- P02-T06 Implement cancellation, memory protection, error handling and reliability tests. | Needs P02-T04 | Acceptance test Stop under load and recover from low memory | IMPLEMENTED — UNVERIFIED | First debug APK built, verification pending | —
 
 Milestone: Generate a real AI response on the phone in airplane mode.
 
@@ -33,8 +33,8 @@ Milestone: Generate a real AI response on the phone in airplane mode.
 
 - P03-T01 Implement Hugging Face repository and model browser. | Needs P01-T04 | Acceptance test Search and inspect license and files | NOT STARTED | Pending | —
 - P03-T02 Implement resumable background downloads. | Needs P03-T01 | Acceptance test Interrupt resume and verify final digest | NOT STARTED | Pending | —
-- P03-T03 Implement local GGUF import through Android file selection. | Needs P01-T04 | Acceptance test SAF import survives restart and low disk preserves library | IN PROGRESS | Pending | —
-- P03-T04 Implement model metadata, integrity and compatibility checks. | Needs P02-T03,P03-T03 | Acceptance test Corrupt and split fixtures identified correctly | NOT STARTED | Pending | —
+- P03-T03 Implement local GGUF import through Android file selection. | Needs P01-T04 | Acceptance test SAF import survives restart and low disk preserves library | IMPLEMENTED — UNVERIFIED | First debug APK built, verification pending | —
+- P03-T04 Implement model metadata, integrity and compatibility checks. | Needs P02-T03,P03-T03 | Acceptance test Corrupt and split fixtures identified correctly | IN PROGRESS | Pending | —
 - P03-T05 Implement installed model library and storage management. | Needs P03-T03 | Acceptance test Rename favorite delete and detect duplicates | NOT STARTED | Pending | —
 - P03-T06 Implement device-aware recommendations and Hugging Face authentication. | Needs P03-T04,P03-T05 | Acceptance test Gate credentials and rank by measured RAM | NOT STARTED | Pending | —
 

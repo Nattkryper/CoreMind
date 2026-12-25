@@ -1,0 +1,13 @@
+<resources>
+    <string name="session_copy">Copying model…</string>
+    <string name="session_ready">Model selected. Open Chat to load it.</string>
+    <string name="session_bad">Unsupported or damaged GGUF. Choose a complete single-file model.</string>
+    <string name="session_space">Free up storage and try again.</string>
+    <string name="session_io">Cannot access the file. Check storage and try again.</string>
+    <string name="session_ram">Low memory. Close apps or choose a smaller model.</string>
+    <string name="session_context">Shorten your message or instructions.</string>
+    <string name="session_failed">Generation failed. Try a different model.</string>
+    <string name="session_stop">Stopped</string>
+    <string name="session_load">Loading on CPU…</string>
+    <string name="session_empty">No output. Try a different prompt.</string>
+</resources>
