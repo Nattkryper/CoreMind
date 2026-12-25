@@ -9,19 +9,19 @@ Each row gives task, prerequisite implementation IDs, required acceptance test, 
 - P01-T02 Initialize repository, license review and persistent project documentation. | Needs P01-T01 | Acceptance test All required files present and 60 unique mapped IDs | VERIFIED | 10 files, 60 unique IDs and D01–07 reviewed | d8d5fe3, 14d1e30
 - P01-T03 Configure Android project, Kotlin, Compose, Gradle, NDK and CMake. | Needs P01-T02 | Acceptance test Clean ARM64 debug APK builds with pinned tools | VERIFIED | Clean offline wrapper build, signature and alignment pass | 14d1e30
 - P01-T04 Establish modular architecture and dependency boundaries. | Needs P01-T03 | Acceptance test App depends on engine and core without reverse imports | VERIFIED | Checked dependency direction and isolated tests | 14d1e30
-- P01-T05 Configure automated builds, tests and APK artifacts. | Needs P01-T03 | Acceptance test Green GitHub run publishes installable artifact | IMPLEMENTED — UNVERIFIED | CI configured, hosted run pending | 14d1e30
-- P01-T06 Implement application shell, navigation, themes and basic settings. | Needs P01-T04 | Acceptance test Rotate through five tabs and restart with theme retained | IMPLEMENTED — UNVERIFIED | Three Compose tests built, rotation pending | 14d1e30
+- P01-T05 Configure automated builds, tests and APK artifacts. | Needs P01-T03 | Acceptance test Green GitHub run publishes installable artifact | VERIFIED | Actions 51794343676 green, arm64-debug artifact 17852198086 | 43dda0b
+- P01-T06 Implement application shell, navigation, themes and basic settings. | Needs P01-T04 | Acceptance test Rotate through five tabs and restart with theme retained | VERIFIED | Six on-device UI tests, both orientations and theme recreation passed | 43dda0b, bcf4311, 2bf46e5
 
 Milestone: Installable Android APK with working navigation and automated builds.
 
 ### Phase 2 — Local inference engine — v0.1
 
-- P02-T01 Integrate and compile llama.cpp for ARM64 Android. | Needs P01-T03 | Acceptance test Load ARM64 library on device | IMPLEMENTED — UNVERIFIED | ARM64 library and JNI export checked, load pending | 14d1e30
-- P02-T02 Implement safe JNI communication and native lifecycle management. | Needs P02-T01 | Acceptance test Repeated close and cancellation cannot race frees | IMPLEMENTED — UNVERIFIED | Lifecycle tests built, device pending | 14d1e30
-- P02-T03 Implement GGUF inspection, model loading and unloading. | Needs P02-T02 | Acceptance test Valid GGUF loads and invalid header rejected | IMPLEMENTED — UNVERIFIED | Qwen preflight passed, native load pending | 14d1e30, 5db2fcd
-- P02-T04 Implement real streaming text generation. | Needs P02-T03 | Acceptance test Airplane mode emits incremental real text | IMPLEMENTED — UNVERIFIED | UTF-8 split test passed, device stream pending | 14d1e30
-- P02-T05 Implement inference settings and sampling controls. | Needs P02-T04 | Acceptance test Fixed seed repeatability and sampler bounds | IMPLEMENTED — UNVERIFIED | Bounds and preference tests passed, seeded generation pending | 14d1e30, 5db2fcd
-- P02-T06 Implement cancellation, memory protection, error handling and reliability tests. | Needs P02-T04 | Acceptance test Stop under load and recover from low memory | IMPLEMENTED — UNVERIFIED | Memory policy tested, pressure and cancellation pending | 14d1e30
+- P02-T01 Integrate and compile llama.cpp for ARM64 Android. | Needs P01-T03 | Acceptance test Load ARM64 library on device | VERIFIED | ARM64 library loaded on Samsung Android 17 | bcf4311
+- P02-T02 Implement safe JNI communication and native lifecycle management. | Needs P02-T01 | Acceptance test Repeated close and cancellation cannot race frees | VERIFIED | Four successful device lifecycle runs, cancellation and reload | bcf4311
+- P02-T03 Implement GGUF inspection, model loading and unloading. | Needs P02-T02 | Acceptance test Valid GGUF loads and invalid header rejected | VERIFIED | Real Qwen load, malformed host headers and repeated native truncation rejection | 5db2fcd, bcf4311
+- P02-T04 Implement real streaming text generation. | Needs P02-T03 | Acceptance test Airplane mode emits incremental real text | VERIFIED | Multiple decoded pieces in airplane mode, Wi-Fi off. Real Chat UI test passed separately | bcf4311
+- P02-T05 Implement inference settings and sampling controls. | Needs P02-T04 | Acceptance test Fixed seed repeatability and sampler bounds | VERIFIED | Host bounds and preferences, seeded repeated output on device | bcf4311
+- P02-T06 Implement cancellation, memory protection, error handling and reliability tests. | Needs P02-T04 | Acceptance test Stop under load and recover from low memory | IMPLEMENTED — UNVERIFIED | Cancellation and reload passed, memory pressure recovery outstanding | bcf4311
 
 Milestone: Generate a real AI response on the phone in airplane mode.
 
@@ -30,7 +30,7 @@ Milestone: Generate a real AI response on the phone in airplane mode.
 - P03-T01 Implement Hugging Face repository and model browser. | Needs P01-T04 | Acceptance test Search and inspect license and files | NOT STARTED | Pending | —
 - P03-T02 Implement resumable background downloads. | Needs P03-T01 | Acceptance test Interrupt resume and verify final digest | NOT STARTED | Pending | —
 - P03-T03 Implement local GGUF import through Android file selection. | Needs P01-T04 | Acceptance test SAF import survives restart and low disk preserves library | IMPLEMENTED — UNVERIFIED | Real Qwen copy passed, SAF device pending | 14d1e30, 5db2fcd
-- P03-T04 Implement model metadata, integrity and compatibility checks. | Needs P02-T03,P03-T03 | Acceptance test Corrupt and split fixtures identified correctly | IN PROGRESS | Bounded metadata implemented, trusted checksums and split support pending | 14d1e30, 5db2fcd
+- P03-T04 Implement model metadata, integrity and compatibility checks. | Needs P02-T03,P03-T03 | Acceptance test Corrupt and split fixtures identified correctly | IN PROGRESS | Trusted digest and duplicate checks passed, split support pending | 5db2fcd, 2bf46e5
 - P03-T05 Implement installed model library and storage management. | Needs P03-T03 | Acceptance test Rename favorite delete and detect duplicates | IN PROGRESS | Selection, deletion and deduplication only | 14d1e30
 - P03-T06 Implement device-aware recommendations and Hugging Face authentication. | Needs P03-T04,P03-T05 | Acceptance test Gate credentials and rank by measured RAM | NOT STARTED | Pending | —
 
@@ -38,7 +38,7 @@ Milestone: Download or import a compatible model and immediately begin chatting.
 
 ### Phase 4 — Complete chat experience — v0.3
 
-- P04-T01 Implement polished streaming chat interface. | Needs P02-T04,P03-T03 | Acceptance test Stream scroll copy and format rich answer | IN PROGRESS | Single-turn stream UI only | 14d1e30
+- P04-T01 Implement polished streaming chat interface. | Needs P02-T04,P03-T03 | Acceptance test Stream scroll copy and format rich answer | IN PROGRESS | Single-turn real Chat UI passed on device, full formatting pending | bcf4311
 - P04-T02 Implement persistent conversation database and search. | Needs P04-T01 | Acceptance test Search persisted chats after restart | NOT STARTED | Pending | —
 - P04-T03 Implement message editing, regeneration, branching and cancellation. | Needs P04-T02 | Acceptance test Edit branch and stop without losing parent | NOT STARTED | Pending | —
 - P04-T04 Implement model switching and model-specific chat templates. | Needs P04-T01 | Acceptance test Switch templates mid-thread correctly | NOT STARTED | Pending | —
