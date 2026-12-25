@@ -1,4 +1,8 @@
 <resources>
+    <string name="session_digest">Forventet SHA-256 (valgfritt)</string>
+    <string name="session_digest_hint">Lim inn 64 heksadesimale tegn fra en pålitelig utgiver.</string>
+    <string name="session_digest_error">SHA-256 stemmer ikke. Sjekk kilden og eventuell lokal kopi. Ingenting ble importert.</string>
+    <string name="session_verified">SHA-256 stemmer. Åpne Chat for å laste inn modellen.</string>
     <string name="session_copy">Kopierer modell…</string>
     <string name="session_ready">Modell valgt. Åpne Chat for å laste den inn.</string>
     <string name="session_bad">Ugyldig GGUF. Velg en komplett modell i én fil.</string>

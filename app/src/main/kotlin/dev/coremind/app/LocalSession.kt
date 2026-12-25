@@ -43,6 +43,7 @@ class LocalSession(private val app: Application) : AndroidViewModel(app) {
                 status = app.getString(when (e) {
                     is StorageFull -> R.string.session_space
                     is InvalidModel -> R.string.session_bad
+                    is ChecksumMismatch -> R.string.session_digest_error
                     is InferenceException -> when (e.reason) {
                         Failure.LOW_MEMORY -> R.string.session_ram
                         Failure.CONTEXT_LIMIT -> R.string.session_context
@@ -60,19 +61,19 @@ class LocalSession(private val app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun importModel(uri: Uri) = runTask(R.string.session_copy) {
+    fun importModel(uri: Uri, expected: String?) = runTask(R.string.session_copy) {
         val file = withContext(Dispatchers.IO) {
             if (uri.scheme != "content") throw IOException()
             val resolver = app.contentResolver
             val name = resolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
                 ?.use { if (it.moveToFirst()) it.getString(0) else null } ?: "model"
             resolver.openInputStream(uri)?.use { source ->
-                store.import(source, name) { ensureActive() }
+                store.import(source, name, expected) { ensureActive() }
             } ?: throw IOException()
         }
         models = store.list()
         selected = file
-        status = app.getString(R.string.session_ready)
+        status = app.getString(if (expected == null) R.string.session_ready else R.string.session_verified)
     }
 
     fun select(file: File) {

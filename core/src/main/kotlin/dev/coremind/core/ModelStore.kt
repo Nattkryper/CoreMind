@@ -8,13 +8,17 @@ import java.security.MessageDigest
 
 class InvalidModel : IOException()
 class StorageFull : IOException()
+class ChecksumMismatch : IOException()
+
+fun validSha256(value: String) = value.matches(Regex("[A-Fa-f0-9]{64}"))
 
 /** Single writer. Never interpret a provider's display name as a path. */
 class ModelStore(private val directory: File, private val free: () -> Long = { directory.usableSpace }) {
     fun list() = directory.listFiles().orEmpty().filter { it.isFile && it.extension == "gguf" }
         .sortedByDescending { it.lastModified() }
 
-    fun import(source: InputStream, name: String, progress: (Long) -> Unit): File {
+    fun import(source: InputStream, name: String, expected: String? = null, progress: (Long) -> Unit): File {
+        if (expected != null && !validSha256(expected)) throw ChecksumMismatch()
         if (!directory.isDirectory && !directory.mkdirs()) throw IOException()
         val temp = File.createTempFile("model", ".part", directory)
         try {
@@ -45,9 +49,26 @@ class ModelStore(private val directory: File, private val free: () -> Long = { d
                 if (total <= header.size) throw InvalidModel()
                 output.fd.sync()
             }
+            val digest = hash.digest().joinToString("") { "%02x".format(it) }
+            if (expected != null && !digest.equals(expected, ignoreCase = true)) throw ChecksumMismatch()
             inspectModel(temp) { progress(total) }
-            val suffix = "-" + hash.digest().take(12).joinToString("") { "%02x".format(it) } + ".gguf"
-            list().firstOrNull { it.name.endsWith(suffix) }?.let { return it }
+            val suffix = "-" + digest.take(24) + ".gguf"
+            list().firstOrNull { it.name.endsWith(suffix) }?.let { existing ->
+                // A filename fingerprint alone cannot establish integrity after storage corruption.
+                if (expected != null) {
+                    existing.inputStream().use { stream ->
+                        val block = ByteArray(512 * 1024)
+                        while (true) {
+                            val n = stream.read(block)
+                            if (n < 0) break
+                            hash.update(block, 0, n)
+                            progress(total)
+                        }
+                    }
+                    if (hash.digest().joinToString("") { "%02x".format(it) } != digest) throw ChecksumMismatch()
+                }
+                return existing
+            }
             val label = name.take(128).removeSuffix(".gguf").replace(Regex("[^a-zA-Z0-9._-]"), "_")
                 .trim('.').take(64).ifBlank { "model" }
             return Files.move(temp.toPath(), File(directory, label + suffix).toPath()).toFile()

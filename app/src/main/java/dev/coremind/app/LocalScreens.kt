@@ -19,6 +19,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import java.io.File
 import dev.coremind.core.inspectModel
+import dev.coremind.core.validSha256
+import androidx.compose.runtime.saveable.rememberSaveable
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.ensureActive
@@ -88,16 +90,31 @@ internal fun Models(session: LocalSession, chat: () -> Unit) {
     val context = LocalContext.current
     var remove by remember { mutableStateOf<File?>(null) }
     var pickerError by remember { mutableStateOf(false) }
+    var expected by rememberSaveable { mutableStateOf("") }
+    val valid = expected.isEmpty() || validSha256(expected)
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) session.importModel(uri)
+        if (uri != null) {
+            session.importModel(uri, expected.ifEmpty { null })
+            expected = ""
+        }
     }
     Panel {
         Title(R.string.library)
         Detail(R.string.import_info)
+        OutlinedTextField(
+            value = expected,
+            onValueChange = { expected = it.trim().take(65) },
+            modifier = Modifier.fillMaxWidth(),
+            singleLine = true,
+            enabled = !session.busy,
+            label = { Text(stringResource(R.string.session_digest)) },
+            isError = !valid,
+            supportingText = { Text(stringResource(R.string.session_digest_hint)) }
+        )
         val free = remember(session.busy, session.models) { context.filesDir.usableSpace }
         Text(stringResource(R.string.free, Formatter.formatShortFileSize(context, free)),
             style = MaterialTheme.typography.labelLarge)
-        Button(enabled = !session.busy, onClick = {
+        Button(enabled = !session.busy && valid, onClick = {
             pickerError = false
             try {
                 picker.launch(arrayOf("*/*"))

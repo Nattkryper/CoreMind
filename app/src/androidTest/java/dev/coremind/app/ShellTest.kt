@@ -62,6 +62,18 @@ class ShellTest {
     }
 
     @Test
+    fun malformedChecksumBlocksPickerAcrossRotation() {
+        awaitShell()
+        navigate(R.string.models)
+        ui.onNode(hasSetTextAction()).performTextReplacement("abc")
+        ui.activityRule.scenario.recreate()
+        awaitShell()
+        ui.onNodeWithText(label(R.string.import_file)).assertIsNotEnabled()
+        ui.onNode(hasSetTextAction()).performTextReplacement("ab".repeat(32))
+        ui.onNodeWithText(label(R.string.import_file)).assertIsEnabled()
+    }
+
+    @Test
     fun navigateAllTabs() {
         awaitShell()
         navigate(R.string.models)

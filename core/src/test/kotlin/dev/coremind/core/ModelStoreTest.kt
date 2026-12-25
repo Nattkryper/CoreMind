@@ -16,6 +16,33 @@ class ModelStoreTest {
         .putLong(5).put("llama".encodeToByteArray())
         .putLong(1).put(65.toByte()).putInt(1).putLong(1).putInt(0).putLong(0).array()
 
+    private val sha get() = java.security.MessageDigest.getInstance("SHA-256").digest(bytes)
+        .joinToString("") { "%02X".format(it) }
+
+    @Test fun checksFullDigestAndExistingBytes() {
+        val store = ModelStore(dir.root)
+        val file = store.import(bytes.inputStream(), "test", sha) {}
+        assertEquals(file, store.import(bytes.inputStream(), "duplicate", sha.lowercase()) {})
+        file.writeText("corrupt")
+        assertThrows(ChecksumMismatch::class.java) {
+            store.import(bytes.inputStream(), "test", sha) {}
+        }
+        assertEquals("corrupt", file.readText())
+        assertEquals(1, dir.root.list()!!.size)
+    }
+
+    @Test fun rejectsUntrustedCopyWithoutReplacingLibrary() {
+        val store = ModelStore(dir.root)
+        val file = store.import(bytes.inputStream(), "original") {}
+        for (bad in listOf("", sha.dropLast(1), sha.take(63) + "G", sha.take(24) + "0".repeat(40))) {
+            assertThrows(ChecksumMismatch::class.java) {
+                store.import(bytes.inputStream(), "bad", bad) {}
+            }
+        }
+        assertArrayEquals(bytes, file.readBytes())
+        assertEquals(1, dir.root.list()!!.size)
+    }
+
     @Test fun readsMetadata() {
         val f = dir.newFile().apply { writeBytes(bytes) }
         assertEquals(ModelInfo("llama", 1), inspectModel(f))
@@ -58,7 +85,7 @@ class ModelStoreTest {
 
     @Test fun cancellationRemovesPartialCopy() {
         assertThrows(CancellationException::class.java) {
-            ModelStore(dir.root).import(bytes.inputStream(), "test") { throw CancellationException() }
+            ModelStore(dir.root).import(bytes.inputStream(), "test", sha) { throw CancellationException() }
         }
         assertEquals(0, dir.root.list()!!.size)
     }
