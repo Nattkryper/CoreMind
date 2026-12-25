@@ -3,29 +3,25 @@
 Each row gives task, prerequisite implementation IDs, required acceptance test, implementation status, verification evidence and commit. Parallel development may use agreed contracts. Verification still requires AGENTS.md gates.
 
 
-Create ROADMAP.md using the following 10 phases and 60 primary tasks.
-
-Each primary task may contain additional subtasks. Preserve stable task identifiers.
-
 ### Phase 1 — Project foundation — v0.0
 
-- P01-T01 Establish project identity, package name and branding. | Needs - | Acceptance test Name isolated in resources and package resolves | IMPLEMENTED — UNVERIFIED | First debug APK built, verification pending | —
-- P01-T02 Initialize repository, license review and persistent project documentation. | Needs P01-T01 | Acceptance test All required files present and 60 unique mapped IDs | IMPLEMENTED — UNVERIFIED | First debug APK built, verification pending | —
-- P01-T03 Configure Android project, Kotlin, Compose, Gradle, NDK and CMake. | Needs P01-T02 | Acceptance test Clean ARM64 debug APK builds with pinned tools | IMPLEMENTED — UNVERIFIED | First debug APK built, verification pending | —
-- P01-T04 Establish modular architecture and dependency boundaries. | Needs P01-T03 | Acceptance test App depends on engine and core without reverse imports | IMPLEMENTED — UNVERIFIED | First debug APK built, verification pending | —
-- P01-T05 Configure automated builds, tests and APK artifacts. | Needs P01-T03 | Acceptance test Green GitHub run publishes installable artifact | IMPLEMENTED — UNVERIFIED | First debug APK built, verification pending | —
-- P01-T06 Implement application shell, navigation, themes and basic settings. | Needs P01-T04 | Acceptance test Rotate through five tabs and restart with theme retained | IMPLEMENTED — UNVERIFIED | First debug APK built, verification pending | —
+- P01-T01 Establish project identity, package name and branding. | Needs - | Acceptance test Name isolated in resources and package resolves | VERIFIED | aapt package and resource-only branding | 14d1e30
+- P01-T02 Initialize repository, license review and persistent project documentation. | Needs P01-T01 | Acceptance test All required files present and 60 unique mapped IDs | VERIFIED | 10 files, 60 unique IDs and D01–07 reviewed | d8d5fe3, 14d1e30
+- P01-T03 Configure Android project, Kotlin, Compose, Gradle, NDK and CMake. | Needs P01-T02 | Acceptance test Clean ARM64 debug APK builds with pinned tools | VERIFIED | Clean offline wrapper build, signature and alignment pass | 14d1e30
+- P01-T04 Establish modular architecture and dependency boundaries. | Needs P01-T03 | Acceptance test App depends on engine and core without reverse imports | VERIFIED | Checked dependency direction and isolated tests | 14d1e30
+- P01-T05 Configure automated builds, tests and APK artifacts. | Needs P01-T03 | Acceptance test Green GitHub run publishes installable artifact | IMPLEMENTED — UNVERIFIED | CI configured, hosted run pending | 14d1e30
+- P01-T06 Implement application shell, navigation, themes and basic settings. | Needs P01-T04 | Acceptance test Rotate through five tabs and restart with theme retained | IMPLEMENTED — UNVERIFIED | Three Compose tests built, rotation pending | 14d1e30
 
 Milestone: Installable Android APK with working navigation and automated builds.
 
 ### Phase 2 — Local inference engine — v0.1
 
-- P02-T01 Integrate and compile llama.cpp for ARM64 Android. | Needs P01-T03 | Acceptance test Load ARM64 library on device | IMPLEMENTED — UNVERIFIED | First debug APK built, verification pending | —
-- P02-T02 Implement safe JNI communication and native lifecycle management. | Needs P02-T01 | Acceptance test Repeated close and cancellation cannot race frees | IMPLEMENTED — UNVERIFIED | First debug APK built, verification pending | —
-- P02-T03 Implement GGUF inspection, model loading and unloading. | Needs P02-T02 | Acceptance test Valid GGUF loads and invalid header rejected | IMPLEMENTED — UNVERIFIED | First debug APK built, verification pending | —
-- P02-T04 Implement real streaming text generation. | Needs P02-T03 | Acceptance test Airplane mode emits incremental real text | IMPLEMENTED — UNVERIFIED | First debug APK built, verification pending | —
-- P02-T05 Implement inference settings and sampling controls. | Needs P02-T04 | Acceptance test Fixed seed repeatability and sampler bounds | IMPLEMENTED — UNVERIFIED | First debug APK built, verification pending | —
-- P02-T06 Implement cancellation, memory protection, error handling and reliability tests. | Needs P02-T04 | Acceptance test Stop under load and recover from low memory | IMPLEMENTED — UNVERIFIED | First debug APK built, verification pending | —
+- P02-T01 Integrate and compile llama.cpp for ARM64 Android. | Needs P01-T03 | Acceptance test Load ARM64 library on device | IMPLEMENTED — UNVERIFIED | ARM64 library and JNI export checked, load pending | 14d1e30
+- P02-T02 Implement safe JNI communication and native lifecycle management. | Needs P02-T01 | Acceptance test Repeated close and cancellation cannot race frees | IMPLEMENTED — UNVERIFIED | Lifecycle tests built, device pending | 14d1e30
+- P02-T03 Implement GGUF inspection, model loading and unloading. | Needs P02-T02 | Acceptance test Valid GGUF loads and invalid header rejected | IMPLEMENTED — UNVERIFIED | Qwen preflight passed, native load pending | 14d1e30, 5db2fcd
+- P02-T04 Implement real streaming text generation. | Needs P02-T03 | Acceptance test Airplane mode emits incremental real text | IMPLEMENTED — UNVERIFIED | UTF-8 split test passed, device stream pending | 14d1e30
+- P02-T05 Implement inference settings and sampling controls. | Needs P02-T04 | Acceptance test Fixed seed repeatability and sampler bounds | IMPLEMENTED — UNVERIFIED | Bounds and preference tests passed, seeded generation pending | 14d1e30, 5db2fcd
+- P02-T06 Implement cancellation, memory protection, error handling and reliability tests. | Needs P02-T04 | Acceptance test Stop under load and recover from low memory | IMPLEMENTED — UNVERIFIED | Memory policy tested, pressure and cancellation pending | 14d1e30
 
 Milestone: Generate a real AI response on the phone in airplane mode.
 
@@ -33,16 +29,16 @@ Milestone: Generate a real AI response on the phone in airplane mode.
 
 - P03-T01 Implement Hugging Face repository and model browser. | Needs P01-T04 | Acceptance test Search and inspect license and files | NOT STARTED | Pending | —
 - P03-T02 Implement resumable background downloads. | Needs P03-T01 | Acceptance test Interrupt resume and verify final digest | NOT STARTED | Pending | —
-- P03-T03 Implement local GGUF import through Android file selection. | Needs P01-T04 | Acceptance test SAF import survives restart and low disk preserves library | IMPLEMENTED — UNVERIFIED | First debug APK built, verification pending | —
-- P03-T04 Implement model metadata, integrity and compatibility checks. | Needs P02-T03,P03-T03 | Acceptance test Corrupt and split fixtures identified correctly | IN PROGRESS | Pending | —
-- P03-T05 Implement installed model library and storage management. | Needs P03-T03 | Acceptance test Rename favorite delete and detect duplicates | NOT STARTED | Pending | —
+- P03-T03 Implement local GGUF import through Android file selection. | Needs P01-T04 | Acceptance test SAF import survives restart and low disk preserves library | IMPLEMENTED — UNVERIFIED | Real Qwen copy passed, SAF device pending | 14d1e30, 5db2fcd
+- P03-T04 Implement model metadata, integrity and compatibility checks. | Needs P02-T03,P03-T03 | Acceptance test Corrupt and split fixtures identified correctly | IN PROGRESS | Bounded metadata implemented, trusted checksums and split support pending | 14d1e30, 5db2fcd
+- P03-T05 Implement installed model library and storage management. | Needs P03-T03 | Acceptance test Rename favorite delete and detect duplicates | IN PROGRESS | Selection, deletion and deduplication only | 14d1e30
 - P03-T06 Implement device-aware recommendations and Hugging Face authentication. | Needs P03-T04,P03-T05 | Acceptance test Gate credentials and rank by measured RAM | NOT STARTED | Pending | —
 
 Milestone: Download or import a compatible model and immediately begin chatting.
 
 ### Phase 4 — Complete chat experience — v0.3
 
-- P04-T01 Implement polished streaming chat interface. | Needs P02-T04,P03-T03 | Acceptance test Stream scroll copy and format rich answer | NOT STARTED | Pending | —
+- P04-T01 Implement polished streaming chat interface. | Needs P02-T04,P03-T03 | Acceptance test Stream scroll copy and format rich answer | IN PROGRESS | Single-turn stream UI only | 14d1e30
 - P04-T02 Implement persistent conversation database and search. | Needs P04-T01 | Acceptance test Search persisted chats after restart | NOT STARTED | Pending | —
 - P04-T03 Implement message editing, regeneration, branching and cancellation. | Needs P04-T02 | Acceptance test Edit branch and stop without losing parent | NOT STARTED | Pending | —
 - P04-T04 Implement model switching and model-specific chat templates. | Needs P04-T01 | Acceptance test Switch templates mid-thread correctly | NOT STARTED | Pending | —
@@ -55,7 +51,7 @@ Milestone: Complete and usable offline chatbot.
 
 - P05-T01 Implement supported Vulkan GPU acceleration and CPU fallback. | Needs P02-T06 | Acceptance test Compare Vulkan and forced fallback | NOT STARTED | Pending | —
 - P05-T02 Implement supported memory and inference optimizations. | Needs P02-T06 | Acceptance test Measure KV and cache savings without output regression | NOT STARTED | Pending | —
-- P05-T03 Implement performance monitoring dashboard. | Needs P02-T04 | Acceptance test Match telemetry to device counters | NOT STARTED | Pending | —
+- P05-T03 Implement performance monitoring dashboard. | Needs P02-T04 | Acceptance test Match telemetry to device counters | IN PROGRESS | RAM, battery and thermal readings only | 14d1e30
 - P05-T04 Implement benchmark suite and benchmark history. | Needs P05-T03 | Acceptance test Repeat and export comparable benchmark history | NOT STARTED | Pending | —
 - P05-T05 Implement thermal, battery and memory protection. | Needs P05-T03 | Acceptance test Throttle sustained load and recover | NOT STARTED | Pending | —
 - P05-T06 Implement automatic performance profiles and investigate NPU feasibility. | Needs P05-T04,P05-T05 | Acceptance test Five profiles adapt and NPU feasibility recorded | NOT STARTED | Pending | —
@@ -64,7 +60,7 @@ Milestone: Stable, optimized inference with measured device benchmarks.
 
 ### Phase 6 — Personalization and memory — v0.5
 
-- P06-T01 Implement global and conversation-specific custom instructions. | Needs P01-T06 | Acceptance test Observe global and thread overrides | NOT STARTED | Pending | —
+- P06-T01 Implement global and conversation-specific custom instructions. | Needs P01-T06 | Acceptance test Observe global and thread overrides | IN PROGRESS | Shared instructions only | 14d1e30
 - P06-T02 Implement custom assistants and individual settings. | Needs P06-T01 | Acceptance test Create assistant with isolated settings | NOT STARTED | Pending | —
 - P06-T03 Implement local memory database and memory management. | Needs P04-T02 | Acceptance test CRUD and clear memories across restart | NOT STARTED | Pending | —
 - P06-T04 Implement relevant memory retrieval. | Needs P06-T03 | Acceptance test Retrieve scoped relevant facts only | NOT STARTED | Pending | —
